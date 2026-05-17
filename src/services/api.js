@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:5000/api';
+const API_URL = 'https://api.codextechinnovations.com/api';
 
 // Helper function for making API calls
 const apiCall = async (endpoint, options = {}) => {
