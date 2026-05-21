@@ -90,9 +90,14 @@ export const aiService = {
     body: JSON.stringify({ letterText }),
   }),
 
-  generateReply: (analyzedLetter, language, replyType, customReplyType = '') => apiCall('/ai/reply', {
+  generateReply: (analyzedLetter, language, replyType, customReplyType = '', useOriginalFormat = false) => apiCall('/ai/reply', {
     method: 'POST',
-    body: JSON.stringify({ analyzedLetter, language, replyType, customReplyType }),
+    body: JSON.stringify({ analyzedLetter, language, replyType, customReplyType, useOriginalFormat }),
+  }),
+
+  refineLetter: (existingLetter, changeRequest, language, letterType) => apiCall('/ai/refine', {
+    method: 'POST',
+    body: JSON.stringify({ existingLetter, changeRequest, language, letterType }),
   }),
 
   generateAllReplies: (analyzedLetter, replyType) => apiCall('/ai/reply-all', {
@@ -103,6 +108,11 @@ export const aiService = {
   askDoubt: (letterText, question) => apiCall('/ai/ask', {
     method: 'POST',
     body: JSON.stringify({ letterText, question }),
+  }),
+
+  chat: (messages, letterContent) => apiCall('/ai/chat', {
+    method: 'POST',
+    body: JSON.stringify({ messages, letterContent }),
   }),
 
   getLanguages: () => apiCall('/ai/languages'),
